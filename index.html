@@ -41,6 +41,10 @@
   .exp { display: flex; justify-content: space-between; gap: 12px; }
   .exp .when { white-space: nowrap; color: #333; }
   .small { font-size: 14px; color: #555; }
+  .hobby-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .hobby-grid figure { margin: 0; }
+  .hobby-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid #ddd; }
+  .hobby-grid figcaption { font-size: 13px; color: #555; text-align: center; margin-top: 3px; }
 
   @media (max-width: 680px) {
     .page { padding: 12px 16px 32px; }
@@ -50,6 +54,7 @@
     .pub { flex-direction: column; gap: 8px; }
     .pub .thumb, .pub .thumb-text { width: 100%; max-width: 360px; height: auto; aspect-ratio: 19 / 10; }
     .exp { flex-direction: column; gap: 0; }
+    .hobby-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -172,6 +177,15 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
 <ul>
   <li>Reviewer for Conferences: ICLR 2027, KDD 2027.</li>
 </ul>
+
+<h2>Hobbies</h2>
+<p>Outside research, I enjoy <b>scuba diving</b>, <b>fitness</b>, <b>football</b> and <b>traveling</b>.</p>
+<div class="hobby-grid">
+  <figure><img src="images/hobby_diving1.jpg" alt="Diving through a reef chimney" loading="lazy"><figcaption>Diving</figcaption></figure>
+  <figure><img src="images/hobby_diving2.jpg" alt="School of fish on a reef wall" loading="lazy"><figcaption>Underwater</figcaption></figure>
+  <figure><img src="images/hobby_cave.jpg" alt="In a cave pool" loading="lazy"><figcaption>Cave exploring</figcaption></figure>
+  <figure><img src="images/hobby_travel.jpg" alt="Island trip by boat" loading="lazy"><figcaption>Traveling</figcaption></figure>
+</div>
 
 <h2>Correspondence</h2>
 <p><b>Email:</b> <a href="mailto:tang_tianyi@a-star.edu.sg">tang_tianyi@a-star.edu.sg</a></p>
