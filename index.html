@@ -25,16 +25,30 @@
 
   .pub-tabs { font-size: 15px; font-weight: normal; margin-left: 8px; }
   .pub-tabs a.active { color: #000; font-weight: bold; text-decoration: underline; }
-  .pub { display: flex; gap: 16px; margin: 16px 0; }
-  .pub .thumb { width: 190px; height: 100px; flex-shrink: 0; object-fit: cover; object-position: left center; border: 1px solid #ddd; }
-  .pub .thumb-text { width: 190px; height: 100px; flex-shrink: 0; border: 1px solid #ddd; background: linear-gradient(135deg, #eef2f8, #dbe5f3); color: #36598f; font-weight: bold; font-size: 18px; display: flex; align-items: center; justify-content: center; text-align: center; }
-  .pub .title { font-weight: bold; }
-  .pub .authors { font-size: 15px; }
-  .pub .venue { margin-top: 2px; font-size: 15px; }
-  .pub .venue b { margin-right: 14px; }
-  .pub .venue a { margin-right: 12px; }
-  .pub .note { font-size: 15px; margin-top: 2px; }
   .hidden { display: none; }
+  #pubs { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  .pub { display: grid; grid-template-columns: 270px 1fr; gap: 28px; padding: 24px 0 26px; border-bottom: 1px solid #edf0f3; }
+  .pub:last-child { border-bottom: none; }
+  .pub-img { display: block; }
+  .pub-img img { width: 100%; height: 190px; object-fit: contain; background: #fff; border: 1px solid #edf0f3; border-radius: 6px; display: block; box-sizing: border-box; padding: 6px; }
+  .pub-meta { display: flex; flex-wrap: wrap; gap: 8px 7px; margin-bottom: 12px; }
+  .venue-pill, .topic { font-size: 12px; font-weight: 650; line-height: 18px; border-radius: 999px; padding: 3px 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+  .venue-pill { color: #174e73; background: rgba(137,179,210,.08); border: 1px solid rgba(137,179,210,.35); }
+  .topic.t-blue   { color: #2a5d8f; background: rgba(120,160,210,.08); border: 1px solid rgba(120,160,210,.3); }
+  .topic.t-rose   { color: #9c3863; background: rgba(216,149,178,.08); border: 1px solid rgba(216,149,178,.3); }
+  .topic.t-purple { color: #7350a2; background: rgba(177,156,212,.08); border: 1px solid rgba(177,156,212,.3); }
+  .topic.t-slate  { color: #4c647a; background: rgba(148,173,195,.08); border: 1px solid rgba(148,173,195,.3); }
+  .topic.t-green  { color: #2f7a4f; background: rgba(130,190,150,.08); border: 1px solid rgba(130,190,150,.3); }
+  .topic.t-amber  { color: #8a5a12; background: rgba(214,170,100,.08); border: 1px solid rgba(214,170,100,.3); }
+  .topic.t-teal   { color: #23707a; background: rgba(110,180,190,.08); border: 1px solid rgba(110,180,190,.3); }
+  .pub-title { font-size: 18px; line-height: 1.45; font-weight: 700; margin: 0 0 9px; }
+  .pub-title a { color: #2f6f9f; }
+  .pub-authors { font-size: 13.5px; line-height: 1.7; color: #5f6975; margin: 0 0 8px; }
+  .pub-authors b { color: #1b1f24; }
+  .pub-authors a { color: #5f6975; text-decoration: underline; text-decoration-color: #c8d0d8; }
+  .pub-note { font-size: 13.5px; line-height: 1.65; color: #3b434c; margin: 0 0 4px; }
+  .pub-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+  .pub-links a { font-size: 13px; font-weight: 650; color: #174e73; }
 
   ul { margin: 6px 0; padding-left: 22px; }
   li { margin: 4px 0; }
@@ -51,8 +65,8 @@
     h1 { font-size: 24px; }
     .header { flex-wrap: wrap; }
     .logos { flex-direction: row; width: auto; }
-    .pub { flex-direction: column; gap: 8px; }
-    .pub .thumb, .pub .thumb-text { width: 100%; max-width: 360px; height: auto; aspect-ratio: 19 / 10; }
+    .pub { grid-template-columns: 1fr; gap: 14px; }
+    .pub-img img { height: auto; aspect-ratio: 27 / 19; max-width: 420px; }
     .exp { flex-direction: column; gap: 0; }
     .hobby-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -97,63 +111,56 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
 <div id="pubs">
 
   <div class="pub" data-tags="selected first">
-    <img class="thumb" src="images/nesyproact.jpg" alt="NesyProAct overview">
-    <div>
-      <div class="title">NesyProAct: Proactive Neural-Symbolic Control for Web Agents.</div>
-      <div class="authors"><b>Tianyi Tang</b>, Keyi Xiang, <a href="https://www.lamda.nju.edu.cn/shaojj/">Jie-Jing Shao</a>, Yueming Lyu, Ivor Tsang, Yew-Soon Ong, Haiyan Yin.</div>
-      <div class="venue"><b>NeurIPS 2026</b>
-        <a href="https://haorentang.github.io/NesyProAct/static/pdf/NesyProAct_NeurIPS2026.pdf">Paper</a>
-        <a href="https://haorentang.github.io/NesyProAct/">Project Page</a>
-        <a href="https://github.com/haorentang/NesyProAct">Code</a>
-        <a href="https://haorentang.github.io/NesyProAct/static/pdf/NesyProAct_NeurIPS2026_poster.pdf">Poster</a></div>
-      <div class="note">An execution-aware web agent that predicts and verifies the effect of each action on the live page, repairs failures, and distills successful executions into reusable skills. +17.8% success on WebArena over the previous state of the art.</div>
+    <a class="pub-img" href="https://haorentang.github.io/NesyProAct/"><img src="images/nesyproact.jpg" alt="NesyProAct overview"></a>
+    <div class="pub-body">
+      <div class="pub-meta"><span class="venue-pill">NeurIPS 2026</span><span class="topic t-blue">Agents</span><span class="topic t-purple">Neuro-Symbolic</span><span class="topic t-rose">LLMs</span></div>
+      <h3 class="pub-title"><a href="https://haorentang.github.io/NesyProAct/">NesyProAct: Proactive Neural-Symbolic Control for Web Agents</a></h3>
+      <p class="pub-authors"><b>Tianyi Tang</b>, Keyi Xiang, <a href="https://sh-jj.github.io/">Jie-Jing Shao</a>, Yueming Lyu, Ivor Tsang, Yew-Soon Ong, Haiyan Yin.</p>
+      <p class="pub-note">An execution-aware web agent that predicts and verifies the effect of each action on the live page, repairs failures, and distills successful executions into reusable skills. +17.8% success on WebArena over the previous state of the art.</p>
+      <div class="pub-links"><a href="https://haorentang.github.io/NesyProAct/static/pdf/NesyProAct_NeurIPS2026.pdf">Paper</a><a href="https://haorentang.github.io/NesyProAct/">Project Page</a><a href="https://github.com/haorentang/NesyProAct">Code</a><a href="https://haorentang.github.io/NesyProAct/static/pdf/NesyProAct_NeurIPS2026_poster.pdf">Poster</a></div>
     </div>
   </div>
 
   <div class="pub" data-tags="selected first">
-    <img class="thumb" src="images/privagentflow.jpg" alt="PrivAgentFlow overview">
-    <div>
-      <div class="title">PrivAgentFlow: Agentic Workflow for Automating Privacy Preservation in Web Agents.</div>
-      <div class="authors"><b>Tianyi Tang*</b>, Tianyi Ma*, Yueming Lyu†, Yew-Soon Ong, Ivor Tsang, Haiyan Yin†.</div>
-      <div class="venue"><b>EMNLP 2026 Findings</b>
-        <a href="https://aclanthology.org/2026.findings-emnlp.1620/">Paper</a>
-        <a href="https://github.com/haorentang/PrivAgentFlow">Code</a></div>
-      <div class="note">Plans each task as a workflow graph with node-level privacy policies and local-vs-cloud routing, learned from past executions. Reduces API data leakage from 100% to 3.7% while improving task utility.</div>
+    <a class="pub-img" href="https://aclanthology.org/2026.findings-emnlp.1620/"><img src="images/privagentflow.jpg" alt="PrivAgentFlow overview"></a>
+    <div class="pub-body">
+      <div class="pub-meta"><span class="venue-pill">Findings of EMNLP 2026</span><span class="topic t-blue">Agents</span><span class="topic t-green">Privacy</span><span class="topic t-rose">LLMs</span></div>
+      <h3 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.1620/">PrivAgentFlow: Agentic Workflow for Automating Privacy Preservation in Web Agents</a></h3>
+      <p class="pub-authors"><b>Tianyi Tang*</b>, Tianyi Ma*, Yueming Lyu†, Yew-Soon Ong, Ivor Tsang, Haiyan Yin†.</p>
+      <p class="pub-note">Plans each task as a workflow graph with node-level privacy policies and local-vs-cloud routing, learned from past executions. Reduces API data leakage from 100% to 3.7% while improving task utility.</p>
+      <div class="pub-links"><a href="https://aclanthology.org/2026.findings-emnlp.1620/">Paper</a><a href="https://github.com/haorentang/PrivAgentFlow">Code</a></div>
     </div>
   </div>
 
   <div class="pub" data-tags="selected first">
-    <img class="thumb" src="images/causalphys.jpg" alt="CausalPhys overview">
-    <div>
-      <div class="title">Causal Scaffolding for Physical Reasoning: A Benchmark for Causally-Informed Physical World Understanding in VLMs.</div>
-      <div class="authors"><b>Tianyi Tang</b>, Zhuoyi Lin, Zeyu Feng, Tianyi Ma, Yew-Soon Ong, Ivor Tsang, Haiyan Yin.</div>
-      <div class="venue"><b>KDD 2026 Datasets &amp; Benchmarks Track</b>
-        <a href="https://arxiv.org/abs/2606.05966">Paper</a>
-        <a href="https://haorentang.github.io/CausalPhys/">Project Page</a>
-        <a href="https://github.com/haorentang/CausalPhys">Code</a>
-        <a href="https://huggingface.co/datasets/haorentang/causalphys">Dataset</a></div>
-      <div class="note">3,000+ image and video questions paired with ground-truth causal graphs to evaluate causal physical reasoning in VLMs, plus causal rationale fine-tuning (CRFT).</div>
+    <a class="pub-img" href="https://haorentang.github.io/CausalPhys/"><img src="images/causalphys.jpg" alt="CausalPhys overview"></a>
+    <div class="pub-body">
+      <div class="pub-meta"><span class="venue-pill">KDD 2026 Datasets &amp; Benchmarks</span><span class="topic t-rose">VLMs</span><span class="topic t-slate">Benchmarks</span><span class="topic t-amber">Causal Reasoning</span></div>
+      <h3 class="pub-title"><a href="https://haorentang.github.io/CausalPhys/">Causal Scaffolding for Physical Reasoning: A Benchmark for Causally-Informed Physical World Understanding in VLMs</a></h3>
+      <p class="pub-authors"><b>Tianyi Tang</b>, Zhuoyi Lin, Zeyu Feng, Tianyi Ma, Yew-Soon Ong, Ivor Tsang, Haiyan Yin.</p>
+      <p class="pub-note">3,000+ image and video questions paired with ground-truth causal graphs to evaluate causal physical reasoning in VLMs, plus causal rationale fine-tuning (CRFT).</p>
+      <div class="pub-links"><a href="https://arxiv.org/abs/2606.05966">Paper</a><a href="https://haorentang.github.io/CausalPhys/">Project Page</a><a href="https://github.com/haorentang/CausalPhys">Code</a><a href="https://huggingface.co/datasets/haorentang/causalphys">Dataset</a></div>
     </div>
   </div>
 
   <div class="pub" data-tags="selected first">
-    <img class="thumb" src="images/memap.jpg" alt="AME overview">
-    <div>
-      <div class="title">AME: Memory as Program. Should Agents Run Their Experience Instead of Rereading It?</div>
-      <div class="authors"><b>Tianyi Tang*</b>, Yuyang Li*, <a href="https://www.lamda.nju.edu.cn/shaojj/">Jie-Jing Shao</a>, Ivor Tsang, Haiyan Yin†.</div>
-      <div class="venue"><b>NeurIPS 2026 Workshop on Meta-Agents</b>
-        <a href="https://haorentang.github.io/MemAP/">Project Page</a></div>
-      <div class="note">Compiles past agent trajectories into executable programs that filter and rank actions, instead of rereading them as text. 68.7% success on WebArena.</div>
+    <a class="pub-img" href="https://haorentang.github.io/MemAP/"><img src="images/memap.jpg" alt="AME overview"></a>
+    <div class="pub-body">
+      <div class="pub-meta"><span class="venue-pill">NeurIPS 2026 Workshop</span><span class="topic t-blue">Agents</span><span class="topic t-teal">Agent Memory</span></div>
+      <h3 class="pub-title"><a href="https://haorentang.github.io/MemAP/">AME: Memory as Program. Should Agents Run Their Experience Instead of Rereading It?</a></h3>
+      <p class="pub-authors"><b>Tianyi Tang*</b>, Yuyang Li*, <a href="https://sh-jj.github.io/">Jie-Jing Shao</a>, Ivor Tsang, Haiyan Yin†.</p>
+      <p class="pub-note">Compiles past agent trajectories into executable programs that filter and rank actions, instead of rereading them as text. 68.7% success on WebArena.</p>
+      <div class="pub-links"><a href="https://haorentang.github.io/MemAP/">Project Page</a></div>
     </div>
   </div>
 
   <div class="pub" data-tags="">
-    <img class="thumb" src="images/cadparser.jpg" alt="CADParser architecture">
-    <div>
-      <div class="title">CADParser: A Learning Approach of Sequence Modeling for B-Rep CAD.</div>
-      <div class="authors">Shengdi Zhou, <b>Tianyi Tang</b>, Bin Zhou.</div>
-      <div class="venue"><b>IJCAI 2023</b>
-        <a href="https://www.ijcai.org/proceedings/2023/200">Paper</a></div>
+    <a class="pub-img" href="https://www.ijcai.org/proceedings/2023/200"><img src="images/cadparser.jpg" alt="CADParser architecture"></a>
+    <div class="pub-body">
+      <div class="pub-meta"><span class="venue-pill">IJCAI 2023</span><span class="topic t-amber">3D / CAD</span><span class="topic t-slate">Sequence Modeling</span></div>
+      <h3 class="pub-title"><a href="https://www.ijcai.org/proceedings/2023/200">CADParser: A Learning Approach of Sequence Modeling for B-Rep CAD</a></h3>
+      <p class="pub-authors">Shengdi Zhou, <b>Tianyi Tang</b>, Bin Zhou.</p>
+      <div class="pub-links"><a href="https://www.ijcai.org/proceedings/2023/0200.pdf">Paper</a></div>
     </div>
   </div>
 
