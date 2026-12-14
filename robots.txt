@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haorentang.github.io/sitemap.xml
