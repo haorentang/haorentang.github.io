@@ -62,8 +62,9 @@
   .pub-img { display: block; }
   .pub-img img { width: 100%; height: 190px; object-fit: contain; background: #fff; border: 1px solid #edf0f3; border-radius: 6px; display: block; box-sizing: border-box; padding: 6px; }
   .pub-meta { display: flex; flex-wrap: wrap; gap: 8px 7px; margin-bottom: 12px; }
-  .venue-pill, .topic { font-size: 12px; font-weight: 650; line-height: 18px; border-radius: 999px; padding: 3px 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
-  .venue-pill { color: #174e73; background: rgba(137,179,210,.08); border: 1px solid rgba(137,179,210,.35); }
+  .topic { font-size: 12px; font-weight: 650; line-height: 18px; border-radius: 999px; padding: 3px 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+  .pub-img { position: relative; }
+  .venue-badge { position: absolute; top: -9px; left: -9px; z-index: 1; max-width: calc(100% - 4px); background: #174e73; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .2px; line-height: 18px; padding: 5px 11px; border-radius: 5px; box-shadow: 0 2px 6px rgba(23,78,115,.28); }
   .topic.t-blue   { color: #2a5d8f; background: rgba(120,160,210,.08); border: 1px solid rgba(120,160,210,.3); }
   .topic.t-rose   { color: #9c3863; background: rgba(216,149,178,.08); border: 1px solid rgba(216,149,178,.3); }
   .topic.t-purple { color: #7350a2; background: rgba(177,156,212,.08); border: 1px solid rgba(177,156,212,.3); }
@@ -141,9 +142,9 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
 <div id="pubs">
 
   <div class="pub" data-tags="selected first">
-    <a class="pub-img" href="https://haorentang.github.io/MemAP/"><img src="images/memap.jpg" alt="MemAP overview"></a>
+    <a class="pub-img" href="https://haorentang.github.io/MemAP/"><span class="venue-badge">ICLR 2027</span><img src="images/memap.jpg" alt="MemAP overview"></a>
     <div class="pub-body">
-      <div class="pub-meta"><span class="venue-pill">ICLR 2027</span><span class="topic t-blue">Agents</span><span class="topic t-teal">Agent Memory</span></div>
+      <div class="pub-meta"><span class="topic t-blue">Agents</span><span class="topic t-teal">Agent Memory</span></div>
       <h3 class="pub-title"><a href="https://haorentang.github.io/MemAP/">Memory as Program (MemAP): Should Agents Run Their Experience Instead of Rereading It?</a></h3>
       <p class="pub-authors"><b>Tianyi Tang*</b>, Yuyang Li*, <a href="https://sh-jj.github.io/">Jie-Jing Shao</a>, Ivor Tsang, Haiyan Yin†.</p>
       <p class="pub-note">Compiles past agent trajectories into executable programs that filter and rank actions, instead of rereading them as text. 68.7% success on WebArena.</p>
@@ -152,9 +153,9 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
   </div>
 
   <div class="pub" data-tags="selected first">
-    <a class="pub-img" href="https://haorentang.github.io/NesyProAct/"><img src="images/nesyproact.jpg" alt="NesyProAct overview"></a>
+    <a class="pub-img" href="https://haorentang.github.io/NesyProAct/"><span class="venue-badge">NeurIPS 2026</span><img src="images/nesyproact.jpg" alt="NesyProAct overview"></a>
     <div class="pub-body">
-      <div class="pub-meta"><span class="venue-pill">NeurIPS 2026</span><span class="topic t-blue">Agents</span><span class="topic t-purple">Neuro-Symbolic</span><span class="topic t-rose">LLMs</span></div>
+      <div class="pub-meta"><span class="topic t-blue">Agents</span><span class="topic t-purple">Neuro-Symbolic</span><span class="topic t-rose">LLMs</span></div>
       <h3 class="pub-title"><a href="https://haorentang.github.io/NesyProAct/">NesyProAct: Proactive Neural-Symbolic Control for Web Agents</a></h3>
       <p class="pub-authors"><b>Tianyi Tang*</b>, Keyi Xiang*,<a href="https://sh-jj.github.io/">Jie-Jing Shao</a>, Yueming Lyu, Ivor Tsang, Yew-Soon Ong, Haiyan Yin†.</p>
       <p class="pub-note">An execution-aware web agent that predicts and verifies the effect of each action on the live page, repairs failures, and distills successful executions into reusable skills. +17.8% success on WebArena over the previous state of the art.</p>
@@ -163,9 +164,9 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
   </div>
 
   <div class="pub" data-tags="selected first">
-    <a class="pub-img" href="https://aclanthology.org/2026.findings-emnlp.1620/"><img src="images/privagentflow.jpg" alt="PrivAgentFlow overview"></a>
+    <a class="pub-img" href="https://aclanthology.org/2026.findings-emnlp.1620/"><span class="venue-badge">Findings of EMNLP 2026</span><img src="images/privagentflow.jpg" alt="PrivAgentFlow overview"></a>
     <div class="pub-body">
-      <div class="pub-meta"><span class="venue-pill">Findings of EMNLP 2026</span><span class="topic t-blue">Agents</span><span class="topic t-green">Privacy</span><span class="topic t-rose">LLMs</span></div>
+      <div class="pub-meta"><span class="topic t-blue">Agents</span><span class="topic t-green">Privacy</span><span class="topic t-rose">LLMs</span></div>
       <h3 class="pub-title"><a href="https://aclanthology.org/2026.findings-emnlp.1620/">PrivAgentFlow: Agentic Workflow for Automating Privacy Preservation in Web Agents</a></h3>
       <p class="pub-authors"><b>Tianyi Tang*</b>, Tianyi Ma*, Yueming Lyu†, Yew-Soon Ong, Ivor Tsang, Haiyan Yin†.</p>
       <p class="pub-note">Plans each task as a workflow graph with node-level privacy policies and local-vs-cloud routing, learned from past executions. Reduces API data leakage from 100% to 3.7% while improving task utility.</p>
@@ -174,9 +175,9 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
   </div>
 
   <div class="pub" data-tags="selected first">
-    <a class="pub-img" href="https://haorentang.github.io/CausalPhys/"><img src="images/causalphys.jpg" alt="CausalPhys overview"></a>
+    <a class="pub-img" href="https://haorentang.github.io/CausalPhys/"><span class="venue-badge">KDD 2026 Datasets &amp; Benchmarks</span><img src="images/causalphys.jpg" alt="CausalPhys overview"></a>
     <div class="pub-body">
-      <div class="pub-meta"><span class="venue-pill">KDD 2026 Datasets &amp; Benchmarks</span><span class="topic t-rose">VLMs</span><span class="topic t-slate">Benchmarks</span><span class="topic t-amber">Causal Reasoning</span></div>
+      <div class="pub-meta"><span class="topic t-rose">VLMs</span><span class="topic t-slate">Benchmarks</span><span class="topic t-amber">Causal Reasoning</span></div>
       <h3 class="pub-title"><a href="https://haorentang.github.io/CausalPhys/">Causal Scaffolding for Physical Reasoning: A Benchmark for Causally-Informed Physical World Understanding in VLMs</a></h3>
       <p class="pub-authors"><b>Tianyi Tang</b>, Zhuoyi Lin, Zeyu Feng, Tianyi Ma, Yew-Soon Ong, Ivor Tsang, Haiyan Yin.</p>
       <p class="pub-note">3,000+ image and video questions paired with ground-truth causal graphs to evaluate causal physical reasoning in VLMs, plus causal rationale fine-tuning (CRFT).</p>
@@ -185,9 +186,9 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
   </div>
 
   <div class="pub" data-tags="">
-    <a class="pub-img" href="https://www.ijcai.org/proceedings/2023/200"><img src="images/cadparser.jpg" alt="CADParser architecture"></a>
+    <a class="pub-img" href="https://www.ijcai.org/proceedings/2023/200"><span class="venue-badge">IJCAI 2023</span><img src="images/cadparser.jpg" alt="CADParser architecture"></a>
     <div class="pub-body">
-      <div class="pub-meta"><span class="venue-pill">IJCAI 2023</span><span class="topic t-amber">3D / CAD</span><span class="topic t-slate">Sequence Modeling</span></div>
+      <div class="pub-meta"><span class="topic t-amber">3D / CAD</span><span class="topic t-slate">Sequence Modeling</span></div>
       <h3 class="pub-title"><a href="https://www.ijcai.org/proceedings/2023/200">CADParser: A Learning Approach of Sequence Modeling for B-Rep CAD</a></h3>
       <p class="pub-authors">Shengdi Zhou, <b>Tianyi Tang</b>, Bin Zhou.</p>
       <div class="pub-links"><a href="https://www.ijcai.org/proceedings/2023/0200.pdf">Paper</a></div>
