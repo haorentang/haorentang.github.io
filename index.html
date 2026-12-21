@@ -83,6 +83,8 @@
 
   ul { margin: 6px 0; padding-left: 22px; }
   li { margin: 4px 0; }
+  .hobby-list { list-style: none; padding-left: 4px; }
+  .hobby-list .hi { display: inline-block; width: 1.6em; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
   .exp { display: flex; justify-content: space-between; gap: 12px; }
   .exp .when { white-space: nowrap; color: #333; }
   .small { font-size: 14px; color: #555; }
@@ -218,11 +220,11 @@ I received my M.Sc. in Artificial Intelligence from Nanyang Technological Univer
 </ul>
 
 <h2>Hobbies</h2>
-<ul>
-  <li>Scuba diving</li>
-  <li>Fitness</li>
-  <li>Football</li>
-  <li>Traveling</li>
+<ul class="hobby-list">
+  <li><span class="hi" aria-hidden="true">🤿</span>Scuba diving &mdash; Advanced Open Water (AOW) certified</li>
+  <li><span class="hi" aria-hidden="true">🏋️</span>Fitness</li>
+  <li><span class="hi" aria-hidden="true">⚽</span>Football</li>
+  <li><span class="hi" aria-hidden="true">✈️</span>Traveling</li>
 </ul>
 <div class="hobby-grid">
   <figure><img src="images/hobby_diving1.jpg" alt="Diving through a reef chimney" loading="lazy"><figcaption>Diving</figcaption></figure>
